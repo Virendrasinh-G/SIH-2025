@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ocean Hazards Platform Design System - Dark Purple & Black Theme */
+
+@layer base {
+  :root {
+    /* Dark purple and black color palette */
+    --background: 240 10% 8%;
+    /* Deep black */
+    --foreground: 280 5% 95%;
+    /* Light text */
+
+    --card: 240 10% 12%;
+    /* Dark card background */
+    --card-foreground: 280 5% 95%;
+
+    --popover: 240 10% 10%;
+    /* Darker popover */
+    --popover-foreground: 280 5% 95%;
+
+    /* Purple primary palette */
+    --primary: 270 80% 60%;
+    /* Vibrant purple */
+    --primary-foreground: 280 5% 95%;
+    --primary-light: 270 75% 70%;
+    /* Lighter purple */
+    --primary-dark: 270 85% 40%;
+    /* Deeper purple */
+
+    /* Dark secondary colors */
+    --secondary: 240 8% 20%;
+    /* Dark grey */
+    --secondary-foreground: 280 5% 85%;
+
+    --muted: 240 5% 15%;
+    /* Muted dark */
+    --muted-foreground: 240 5% 65%;
+
+    /* Purple accent */
+    --accent: 280 70% 55%;
+    /* Purple accent */
+    --accent-foreground: 280 5% 95%;
+
+    /* Alert colors for dark theme */
+    --destructive: 0 75% 60%;
+    /* Red for alerts */
+    --destructive-foreground: 280 5% 95%;
+
+    --warning: 45 90% 65%;
+    /* Yellow for warnings */
+    --warning-foreground: 240 10% 8%;
+
+    --success: 120 60% 50%;
+    /* Green for verified */
+    --success-foreground: 280 5% 95%;
+
+    /* UI elements */
+    --border: 240 8% 18%;
+    --input: 240 8% 16%;
+    --ring: 270 80% 60%;
+
+    --radius: 0.75rem;
+
+    /* Dark purple gradients and effects */
+    --gradient-ocean: linear-gradient(135deg, hsl(270 80% 60%) 0%, hsl(280 70% 55%) 50%, hsl(290 65% 50%) 100%);
+    --gradient-wave: linear-gradient(180deg, hsl(240 8% 20%) 0%, hsl(240 10% 25%) 100%);
+    --gradient-depth: linear-gradient(180deg, hsl(270 80% 60%) 0%, hsl(270 85% 40%) 100%);
+    --gradient-alert: linear-gradient(135deg, hsl(0 75% 60%) 0%, hsl(15 80% 65%) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(120 60% 50%) 0%, hsl(130 65% 55%) 100%);
+
+    /* Shadow effects for dark theme */
+    --shadow-ocean: 0 10px 30px -5px hsl(270 80% 60% / 0.4);
+    --shadow-card: 0 4px 20px -2px hsl(270 50% 30% / 0.3);
+    --shadow-wave: 0 8px 25px -8px hsl(280 70% 55% / 0.5);
+
+    /* Animation timings */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-wave: all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+
+    --sidebar-background: 240 10% 12%;
+    --sidebar-foreground: 280 5% 85%;
+    --sidebar-primary: 270 80% 60%;
+    --sidebar-primary-foreground: 280 5% 95%;
+    --sidebar-accent: 240 8% 18%;
+    --sidebar-accent-foreground: 280 5% 85%;
+    --sidebar-border: 240 8% 18%;
+    --sidebar-ring: 270 80% 60%;
+  }
+
+  .dark {
+    /* Already using dark theme as default - no override needed */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+}
+
+/* Dark Purple Theme Animations and Custom Components */
+@layer components {
+  .ocean-gradient {
+    background: var(--gradient-ocean);
+  }
+
+  .wave-gradient {
+    background: var(--gradient-wave);
+  }
+
+  .depth-gradient {
+    background: var(--gradient-depth);
+  }
+
+  .alert-gradient {
+    background: var(--gradient-alert);
+  }
+
+  .success-gradient {
+    background: var(--gradient-success);
+  }
+
+  .ocean-shadow {
+    box-shadow: var(--shadow-ocean);
+  }
+
+  .card-shadow {
+    box-shadow: var(--shadow-card);
+  }
+
+  .wave-shadow {
+    box-shadow: var(--shadow-wave);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-wave {
+    transition: var(--transition-wave);
+  }
+
+  /* Purple glow effects for dark theme */
+  .glow-purple {
+    box-shadow: 0 0 20px hsl(270 80% 60% / 0.3), 0 0 40px hsl(270 80% 60% / 0.1);
+  }
+
+  .glow-purple-intense {
+    box-shadow: 0 0 30px hsl(270 80% 60% / 0.5), 0 0 60px hsl(270 80% 60% / 0.2);
+  }
+
+  /* Wave animation */
+  @keyframes wave {
+
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+      transform: translateY(-10px) rotate(1deg);
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  @keyframes ripple {
+    0% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+
+    100% {
+      transform: scale(1.2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes pulse-purple {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px hsl(270 80% 60% / 0.3);
+    }
+
+    50% {
+      box-shadow: 0 0 40px hsl(270 80% 60% / 0.6);
+    }
+  }
+
+  .animate-wave {
+    animation: wave 3s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 2s ease-in-out infinite;
+  }
+
+  .animate-ripple {
+    animation: ripple 0.6s ease-out;
+  }
+
+  .animate-pulse-purple {
+    animation: pulse-purple 2s ease-in-out infinite;
+  }
+}
